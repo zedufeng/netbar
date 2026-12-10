@@ -153,10 +153,14 @@ for label, tot, q in rows:
         print(f"{label} {hum(tot)}（与{prev_label}相同）| size=11 color=#777777")
         continue
     prev_key, prev_label = key, label
-    print(f"{label} {hum(tot)} | size=11 color=#555555")
-    for name, b in q:
-        nm = name if len(name) <= 14 else name[:13] + "…"
-        print(f"   {nm:<14}{hum(b):>9} | font=Menlo size=11")
+    # 父项只显示总量和条目数，点开才是分项（SwiftBar 子菜单，默认收起）
+    print(f"{label}  {hum(tot)}  {len(q)} 项 | size=11 color=#555555")
+    if q:
+        for name, b in q:
+            nm = name if len(name) <= 14 else name[:13] + "…"
+            print(f"--{nm:<16}{hum(b):>9} | font=Menlo size=11")
+    else:
+        print("--暂无记录 | size=11 color=#999999")
 print("---")
 if procs:
     print(f"实时 {len(procs)} 个进程 | size=11 color=#555555")
