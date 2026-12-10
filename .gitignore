@@ -1,0 +1,6 @@
+netbar.db
+netbar.db-wal
+netbar.db-shm
+.netbar_state.json
+*.log
+.DS_Store
